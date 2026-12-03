@@ -87,6 +87,19 @@ function createCardElement(item) {
   return cardElement;
 }
 
+
+
+async function loadUserInfo() {
+    try {
+        const user = await api.getUserInfo("1");
+        userInfo.setUserInfo(user);
+    } catch (error) {
+        console.error(error);
+    }
+}
+
+loadUserInfo();
+
 const popupCard = new PopupWithImage("#popup_card", async(data) => {
     try {
         const createdCard = await api.createCard(data);
@@ -102,11 +115,18 @@ const popupCard = new PopupWithImage("#popup_card", async(data) => {
 
 popupCard.setEventListeners();
 
-const popupUser = new PopupWithForm("#popup_user", (data) => {
-  userInfo.setUserInfo(data);
+const popupUser = new PopupWithForm("#popup_user", async (data) => {
+    try {
+        const updatedUser = await api.updateUserInfo("1", data);
+        userInfo.setUserInfo(updatedUser);
+        console.log("Usuario actualizado");
+    } catch (error) {
+        console.error(error);
+    }
 });
 
 popupUser.setEventListeners();
+
 
 const popupEdit = new PopupEdit("#popup_edit", async (data) => {
   try {
