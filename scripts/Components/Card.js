@@ -25,12 +25,6 @@ class Card {
         return card;
     }
 
-
-   /* render() {
-        const container = document.querySelector(".card_container");
-        const card = this.generateCard();
-        container.prepend(card)
-    }*/
 }
 
 
