@@ -68,6 +68,37 @@ class Api {
         });
     }
 
+
+
+    getUserInfo(id) {
+    return fetch(`${this._baseURL}/users/${id}`)
+        .then((res) => {
+            if (!res.ok) {
+                return Promise.reject(`Error: ${res.status}`);
+            }
+
+            return res.json();
+        });
+}
+
+
+    updateUserInfo(id, data) {
+    return fetch(`${this._baseURL}/users/${id}`, {
+        method: "PUT",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+    })
+        .then((res) => {
+            if (!res.ok) {
+                return Promise.reject(`Error: ${res.status}`);
+            }
+
+            return res.json();
+        });
+}
+
 }
 
 

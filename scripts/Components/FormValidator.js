@@ -1,3 +1,4 @@
+
 class FormValidator {
   constructor(formSelector) {
     this._form = document.querySelector(formSelector);
@@ -13,9 +14,8 @@ class FormValidator {
     });
   }
 
-  _validateInput(input) {
+  _isInputValid(input) {
     if (!input.value.trim()) {
-      input.classList.add("input_error");
       return false;
     }
 
@@ -24,43 +24,72 @@ class FormValidator {
         const url = new URL(input.value);
 
         if (!["http:", "https:"].includes(url.protocol)) {
-          throw new Error("URL inválida");
+          return false;
         }
       } catch {
-        input.classList.add("input_error");
         return false;
       }
     }
 
-    input.classList.remove("input_error");
     return true;
+  }
+
+  _validateInput(input) {
+    const isValid = this._isInputValid(input);
+
+    input.classList.toggle("input_error", !isValid);
+
+    return isValid;
   }
 
   _validateForm() {
     return Array.from(this._inputs).every(input =>
-      this._validateInput(input)
+      this._isInputValid(input)
     );
+  }
+
+  _updateButtonState() {
+    this._button.disabled = !this._validateForm();
   }
 
   enableValidation() {
     this._inputs.forEach(input => {
-      if (input.name !== "link") {
-        input.maxLength = 20;
-      } else {
-        input.removeAttribute("maxlength");
-      }
+      input.addEventListener("focus", () => {
+        input.classList.remove("input_error");
+      });
 
       input.addEventListener("input", () => {
+        input.classList.remove("input_error");
+        this._updateButtonState();
+      });
+
+      input.addEventListener("blur", () => {
         this._validateInput(input);
-        this._button.disabled = !this._validateForm();
+        this._updateButtonState();
       });
     });
 
-    this._button.disabled = !this._validateForm();
+    this._updateButtonState();
+  }
+
+  refreshValidation() {
+    this._inputs.forEach(input => {
+      input.classList.remove("input_error");
+    });
+
+    this._updateButtonState();
   }
 
   isValid() {
-    return this._validateForm();
+    const valid = this._validateForm();
+
+    if (!valid) {
+      this._inputs.forEach(input => {
+        this._validateInput(input);
+      });
+    }
+
+    return valid;
   }
 }
 
