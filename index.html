@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RodoComics</title>
+    <link rel="stylesheet" href="./pages/index.css" />
+  </head>
+  <body>
+    <header>
+      <img src="./images/fatson_todd.png" alt="" class="header_logo" />
+      <nav class="nav">
+        <ul class="nav_links">
+          <li class="nav_link">Iniciar sesion</li>
+        </ul>
+      </nav>
+    </header>
+    <main class="main">
+      <section class="top">
+        <div class="top_container">
+          <div>
+            <img src="./images/foto_perfil.jpg" alt="" class="top_image" id="link"/>
+          </div>
+          <div class="top-left profile">
+            <h2 class="profile_name">Rodolfo Guerra</h2>
+            <h3 class="profile_description">Estudiante Ing</h3>
+          </div>
+          <div class="top-left">
+            <button class="user_info_edit">Editar usuario</button>
+          </div>
+          <div class="top-middle"></div>
+          <div class="top-right top_button">
+            <button class="card_info_edit">Agregar tarjeta</button>
+          </div>
+        </div>
+
+
+
+
+        
+
+        <div class="popup_user" id="popup_user">
+          <div class="popup_container">
+            <div class="popup_tittle">Cambiar usuario</div>
+            <button class="popup_close">X</button>
+            <div class="popup_content">
+              <form action="" class="form" id="form-player">
+                <label for="name">Nombre</label>
+                <input
+                  type="text"
+                  class="form_name form__input"
+                  name="name"
+                  id="name"
+                />
+                <label for="description">Descripcion</label>
+                <input
+                  type="text"
+                  class="form_description form__input"
+                  name="description"
+                  id="description"
+                />
+
+                <label for="editorial">Imagen</label>
+                <input
+                  type="text"
+                  class="form_imagen form__input"
+                  name="link"
+                  id="imagen"
+                />
+                <button class="form_button" id="form_button-user">Save</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+
+
+
+
+
+
+
+        <div class="popup_card" id="popup_card">
+          <div class="popup_container">
+            <div class="popup_tittle">Agregar personajes</div>
+            <button class="popup_close">X</button>
+            <div class="popup_content">
+              <form action="" class="form" id="form-card">
+                <label for="name">Nombre de personaje</label>
+                <input
+                  type="text"
+                  class="form_name form__input"
+                  name="title"
+                />
+                <label for="editorial">Imagen</label>
+                <input
+                  type="text"
+                  class="form_imagen form__input"
+                  name="link"
+                  id="imagen"
+                />
+                <label for="description">Descripcion</label>
+                <input
+                  type="text"
+                  class="form_description form__input"
+                  name="description"
+                />
+
+                <button class="form_button" id="form_button-card">Save</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+
+
+
+
+        <div class="popup_edit" id="popup_edit">
+          <div class="popup_container">
+            <button class="popup_close">X</button>
+            <div class="popup_tittle">Editar tarjeta</div>
+            <div class="popup_content">
+              <form action="" class="form form_edit" >
+                <label for="name">Nombre de personaje</label>
+                <input
+                  type="text"
+                  class="form_name form__input"
+                  name="title"
+                />
+                <label for="editorial">Imagen</label>
+                <input
+                  type="text"
+                  class="form_imagen form__input"
+                  name="link"
+                  id="imagen"
+                />
+                <label for="description">Descripcion</label>
+                <input
+                  type="text"
+                  class="form_description form__input"
+                  name="description"
+                />
+
+                <button class="form_button" id="form_button-card">Save</button>
+              </form>
+            </div>
+            
+          </div>
+
+          
+        </div>
+      </section>
+    </main>
+
+    <section class="content">
+      <div class="card_container"></div>
+    </section>
+    <template id="card_template">
+      <div class="card">
+        <h2 class="card_title">Rodolfo Guerra</h2>
+        <div class="card_img_button">
+          <img src="./images/yochango.jpg" alt="" class="card_image" />
+          <div class="card_votes">
+
+            <button class="card_edit"><img src="./images/edit.png" alt=""></button>
+            <img
+              src="./images/spiderman.png"
+              class="card_vote_image_good"
+              alt=""
+            />
+            <h3 class="card_counter">0</h3>
+            <button class="card_button">
+              <img src="./images/icon_up.png" alt="" />
+            </button>
+            <button class="card_button downvote">
+              <img src="./images/icon_down.png" alt="" />
+            </button>
+            <img src="./images/venom.png" class="card_vote_image_bad" alt="" />
+          </div>
+        </div>
+
+        <p class="card_description">Estudiante UTL</p>
+        <button class="card_erase" alt="">Borrar</button>
+      </div>
+    </template>
+    <script type="module" src="./scripts/script.js"></script>
+
+        <footer>
+      <div class="footer_container">
+        <div class="footer_copy"><h2>©Copyright advisement - All the characters rights goes to their company</h4></div>
+        <div class="footer_access">
+          <li>
+            <h4>Accesibilidad</h4>
+          </li>
+          <li>
+            <h4>Términos y condiciones</h4></li>
+          <li>
+            <h4>Politica de privacidad</h4></li>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

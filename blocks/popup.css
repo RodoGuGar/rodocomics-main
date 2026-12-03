@@ -1,0 +1,221 @@
+
+.popup_user,
+.popup_card,
+.popup_edit {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    display: none;
+    flex-direction: column;
+
+    width: 400px;
+    min-height: 350px;
+    box-sizing: border-box;
+    padding: 35px 25px;
+
+    background: linear-gradient(145deg, #242424, #101010);
+    border: 1px solid #555;
+    border-radius: 16px;
+
+    color: white;
+    z-index: 10;
+
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.8);
+    animation: popupAppear 0.25s ease;
+}
+
+.popup_user.popup_open,
+.popup_card.popup_open,
+.popup_edit.popup_open {
+    display: flex;
+}
+
+.popup_user {
+    border: 2px solid #e6b800;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.8),
+                0 0 18px rgba(230, 184, 0, 0.18);
+}
+
+.popup_card {
+    border: 2px solid #00b894;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.8),
+                0 0 18px rgba(0, 184, 148, 0.18);
+}
+
+.popup_edit {
+    border: 2px solid #e67e22;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.8),
+                0 0 18px rgba(230, 126, 34, 0.18);
+}
+
+.popup_container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+
+    width: 100%;
+    min-height: 100%;
+}
+
+.popup_tittle {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    padding: 12px 10px;
+    box-sizing: border-box;
+
+    background-color: rgba(0, 0, 0, 0.65);
+    border-radius: 8px;
+
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.popup_user .popup_tittle {
+    color: #e6b800;
+    border-bottom: 2px solid #e6b800;
+}
+
+.popup_card .popup_tittle {
+    color: #00b894;
+    border-bottom: 2px solid #00b894;
+}
+
+.popup_edit .popup_tittle {
+    color: #e67e22;
+    border-bottom: 2px solid #e67e22;
+}
+
+.popup_content {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.popup_container .form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+}
+
+.popup_container .form__input {
+    width: 100%;
+    padding: 12px 14px;
+    box-sizing: border-box;
+
+    color: white;
+    background-color: #171717;
+
+    border: 1px solid #555;
+    border-radius: 7px;
+    outline: none;
+
+    font-size: 14px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.popup_user .form__input:focus {
+    border-color: #e6b800;
+    box-shadow: 0 0 7px rgba(230, 184, 0, 0.25);
+}
+
+.popup_card .form__input:focus {
+    border-color: #00b894;
+    box-shadow: 0 0 7px rgba(0, 184, 148, 0.25);
+}
+
+.popup_edit .form__input:focus {
+    border-color: #e67e22;
+    box-shadow: 0 0 7px rgba(230, 126, 34, 0.25);
+}
+
+.popup_container button[type="submit"] {
+    width: 100%;
+    padding: 12px;
+
+    color: #111;
+    background-color: #e6b800;
+
+    border: none;
+    border-radius: 7px;
+
+    font-weight: 800;
+    text-transform: uppercase;
+    cursor: pointer;
+
+    transition: 0.25s ease;
+}
+
+.popup_container button[type="submit"]:hover {
+    background-color: white;
+    transform: translateY(-2px);
+}
+
+.popup_card button[type="submit"] {
+    background-color: #00b894;
+}
+
+.popup_edit button[type="submit"] {
+    background-color: #e67e22;
+}
+
+.popup_close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 30px;
+    height: 30px;
+
+    color: white;
+    background-color: #292929;
+
+    border: 1px solid #666;
+    border-radius: 50%;
+
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.popup_close:hover {
+    color: white;
+    background-color: #a51d1d;
+    border-color: #ff4545;
+    transform: rotate(90deg);
+}
+
+@keyframes popupAppear {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -47%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+
+@media screen and (max-width: 500px) {
+    .popup_user,
+    .popup_card,
+    .popup_edit {
+        width: calc(100% - 30px);
+        max-width: 400px;
+        padding: 35px 20px;
+    }
+}

@@ -1,0 +1,40 @@
+.card_container {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 280px));
+    justify-content: center;
+    justify-items: center;
+    gap: 25px;
+
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 30px 20px;
+
+    box-sizing: border-box;
+    backdrop-filter: blur(5px);
+}
+
+.card_img_button {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+}
+
+.card_votes {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.card_vote_image_good {
+  display: none;
+}
+
+.card_vote_image_bad {
+  display: none;
+}
+
+.card_vote_image_open {
+  display: flex;
+}
+

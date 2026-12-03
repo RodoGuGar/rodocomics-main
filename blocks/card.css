@@ -1,0 +1,233 @@
+.card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 280px;
+    min-width: 0;
+    min-height: 390px;
+    height: auto;
+    padding: 15px;
+    margin: 0;
+    box-sizing: border-box;
+
+    color: white;
+    background: linear-gradient(145deg, rgba(35, 35, 35, 0.97), rgba(5, 5, 5, 0.97));
+
+    border: 1px solid rgba(230, 184, 0, 0.35);
+    border-radius: 12px;
+
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    border-color: #e6b800;
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.7),
+                0 0 12px rgba(230, 184, 0, 0.2);
+}
+
+
+.card_title {
+    display: flex;
+    align-items: center;
+    min-height: 38px;
+    margin: 0 0 12px;
+    padding: 5px 10px;
+
+    color: white;
+    background: linear-gradient(90deg, #171717, #303030);
+
+    border-left: 4px solid #e6b800;
+    border-radius: 4px;
+
+    font-size: 19px;
+    font-weight: 800;
+    text-transform: capitalize;
+
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+
+.card_img_button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.card_image {
+    display: block;
+    width: 100%;
+    height: 250px;
+    min-width: 0;
+
+    border-radius: 9px;
+    object-fit: cover;
+
+    background-color: #111;
+    transition: filter 0.3s ease;
+}
+
+.card:hover .card_image {
+    filter: brightness(1.08);
+}
+
+.card_votes {
+    display: flex;
+    flex: 0 0 30px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+
+.card_counter {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 30px;
+    min-height: 27px;
+
+    color: white;
+    background-color: #111;
+
+    border: 1px solid #555;
+    border-radius: 6px;
+
+    font-weight: bold;
+}
+
+
+
+.card_button,
+.downvote {
+    width: 30px;
+    height: 27px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #e6b800;
+    color: #111;
+
+    border: none;
+    border-radius: 5px;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.card_button:hover,
+.downvote:hover {
+    background-color: white;
+    transform: scale(1.08);
+}
+
+.card_button:active,
+.downvote:active {
+    transform: scale(2);
+}
+
+.card_button img {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+}
+
+.card_vote_image_good,
+.card_vote_image_bad {
+    display: none;
+}
+
+.card_vote_image_open {
+    display: flex;
+}
+
+
+
+.card_edit {
+    display: flex;
+    position: absolute;
+    top: 8px;
+    right: 48px;
+    z-index: 2;
+
+    padding: 5px;
+    background-color: rgba(0, 0, 0, 0.75);
+
+    border: 1px solid #e6b800;
+    border-radius: 7px;
+
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover .card_edit {
+    opacity: 1;
+}
+
+.card_edit:hover {
+    transform: scale(1.1);
+    background-color: #e6b800;
+}
+
+.card_edit img {
+    width: 25px;
+    height: 25px;
+    object-fit: contain;
+}
+
+
+
+.card_description {
+    display: flex;
+    justify-content: flex-end;
+
+    margin: 10px 0;
+    padding: 5px 8px;
+
+    color: #ddd;
+    background-color: rgba(0, 0, 0, 0.55);
+
+    border-radius: 4px;
+
+    font-size: 14px;
+}
+
+
+
+.card_erase {
+    width: 100%;
+    padding: 7px;
+
+    color: white;
+    background-color: #181818;
+
+    border: 1px solid #777;
+    border-radius: 20px;
+
+    font-size: 14px;
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+.card_erase:hover {
+    color: white;
+    background-color: #8b1515;
+    border-color: #e33;
+}
+
+.card_erase:active {
+    transform: scale(0.97);
+}

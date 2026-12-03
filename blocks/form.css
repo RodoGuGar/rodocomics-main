@@ -1,0 +1,22 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  background-color: rgba(0, 0, 0, 0.542);
+  color: white;
+}
+
+.form_button {
+  background-color: black;
+  color: white;
+}
+
+
+.form__input.input_error {
+  border: 2px solid #e63946;
+  outline: none;
+}
+
+.form_button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
